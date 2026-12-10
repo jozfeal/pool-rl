@@ -1,0 +1,377 @@
+[gd_scene format=3 uid="uid://83d5bgen803x"]
+
+[ext_resource type="Script" uid="uid://miwarb81d837" path="res://addons/godot_rl_agents/sync.gd" id="1_272bh"]
+[ext_resource type="Texture2D" uid="uid://cn76ref6l31g6" path="res://sprites/table.png" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bx0oc23y5ahoa" path="res://scripts/manager.gd" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://b6ts5d6bupj2d" path="res://ball.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://bdkomxcoc4850" path="res://scripts/rl_agent.gd" id="2_7mycd"]
+[ext_resource type="Script" uid="uid://cy5kn67on26yy" path="res://scripts/pocket.gd" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://uchs0vp67pv1" path="res://scripts/cue.gd" id="3_h2yge"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_x8fbi"]
+friction = 0.15
+bounce = 0.85
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vw27"]
+size = Vector2(136, 534)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
+size = Vector2(136, 534)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
+size = Vector2(547, 121)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
+size = Vector2(547, 121)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dg77c"]
+size = Vector2(547, 121)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycdy4"]
+size = Vector2(547, 121)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kek77"]
+size = Vector2(86.26703, 111.7229)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w48qg"]
+size = Vector2(86.26703, 111.7229)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vivmo"]
+size = Vector2(86.26703, 111.7229)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2cqfq"]
+size = Vector2(86.26703, 111.7229)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yaehf"]
+size = Vector2(64, 111.7229)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_074og"]
+size = Vector2(64, 111.7229)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
+font_size = 60
+
+[node name="Main" type="Node2D" unique_id=311351803]
+
+[node name="Sync" type="Node" parent="." unique_id=1435177256]
+script = ExtResource("1_272bh")
+speed_up = 5.0
+metadata/_custom_type_script = "uid://miwarb81d837"
+
+[node name="Manager" type="Node" parent="." unique_id=315048844 node_paths=PackedStringArray("player_info", "cue", "cue_ball", "eight_ball", "solids", "stripes", "pockets", "cue_marker", "eight_marker", "edge_marker_1", "edge_marker_2", "rack_markers", "agents")]
+script = ExtResource("1_lquwl")
+player_info = NodePath("../CanvasLayer/PlayerInfo")
+cue = NodePath("../Cue")
+cue_ball = NodePath("../Table/Balls/CueBall")
+eight_ball = NodePath("../Table/Balls/8Ball")
+solids = [NodePath("../Table/Balls/1Ball"), NodePath("../Table/Balls/2Ball"), NodePath("../Table/Balls/3Ball"), NodePath("../Table/Balls/4Ball"), NodePath("../Table/Balls/5Ball"), NodePath("../Table/Balls/6Ball"), NodePath("../Table/Balls/7Ball")]
+stripes = [NodePath("../Table/Balls/9Ball"), NodePath("../Table/Balls/10Ball"), NodePath("../Table/Balls/11Ball"), NodePath("../Table/Balls/12Ball"), NodePath("../Table/Balls/13Ball"), NodePath("../Table/Balls/14Ball"), NodePath("../Table/Balls/15Ball")]
+pockets = [NodePath("../Table/Pockets/TopLeftPocket"), NodePath("../Table/Pockets/TopRightPocket"), NodePath("../Table/Pockets/BotLeftPocket"), NodePath("../Table/Pockets/BotRightPocket"), NodePath("../Table/Pockets/TopCenterPocket"), NodePath("../Table/Pockets/BotCenterPocket")]
+cue_marker = NodePath("../Table/Markers/CueBallMarker")
+eight_marker = NodePath("../Table/Markers/EightBallMarker")
+edge_marker_1 = NodePath("../Table/Markers/EdgeBallMarker")
+edge_marker_2 = NodePath("../Table/Markers/EdgeBallMarker2")
+rack_markers = [NodePath("../Table/Markers/RackedBallMarker"), NodePath("../Table/Markers/RackedBallMarker2"), NodePath("../Table/Markers/RackedBallMarker3"), NodePath("../Table/Markers/RackedBallMarker4"), NodePath("../Table/Markers/RackedBallMarker5"), NodePath("../Table/Markers/RackedBallMarker6"), NodePath("../Table/Markers/RackedBallMarker7"), NodePath("../Table/Markers/RackedBallMarker8"), NodePath("../Table/Markers/RackedBallMarker9"), NodePath("../Table/Markers/RackedBallMarker10"), NodePath("../Table/Markers/RackedBallMarker11"), NodePath("../Table/Markers/RackedBallMarker12")]
+agents = [NodePath("RLAgent"), NodePath("RLAgent2")]
+metadata/_custom_type_script = "uid://bx0oc23y5ahoa"
+
+[node name="RLAgent" type="Node2D" parent="Manager" unique_id=1328776949 node_paths=PackedStringArray("manager")]
+script = ExtResource("2_7mycd")
+manager = NodePath("..")
+metadata/_custom_type_script = "uid://bdkomxcoc4850"
+
+[node name="RLAgent2" type="Node2D" parent="Manager" unique_id=155213671 node_paths=PackedStringArray("manager")]
+script = ExtResource("2_7mycd")
+manager = NodePath("..")
+player_index = 1
+metadata/_custom_type_script = "uid://bdkomxcoc4850"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1382059355]
+custom_minimum_size = Vector2(1600, 1600)
+offset_right = 400.0
+offset_bottom = 400.0
+color = Color(0, 0, 0, 1)
+
+[node name="Table" type="StaticBody2D" parent="." unique_id=1879167396]
+position = Vector2(165, 482.5)
+physics_material_override = SubResource("PhysicsMaterial_x8fbi")
+
+[node name="TableSprite" type="Sprite2D" parent="Table" unique_id=1918323258]
+position = Vector2(633.94995, 317.39996)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_ig7tw")
+
+[node name="LeftRail" type="CollisionShape2D" parent="Table" unique_id=290630583]
+position = Vector2(-68, 316.5)
+shape = SubResource("RectangleShape2D_5vw27")
+
+[node name="RightRail" type="CollisionShape2D" parent="Table" unique_id=834218868]
+position = Vector2(1337, 316.5)
+shape = SubResource("RectangleShape2D_272bh")
+
+[node name="TopRail1" type="CollisionShape2D" parent="Table" unique_id=1957662322]
+position = Vector2(323.5, -61)
+shape = SubResource("RectangleShape2D_4c57u")
+
+[node name="TopRail2" type="CollisionShape2D" parent="Table" unique_id=716334487]
+position = Vector2(943, -60.5)
+shape = SubResource("RectangleShape2D_efxa6")
+
+[node name="BotRail1" type="CollisionShape2D" parent="Table" unique_id=644900903]
+position = Vector2(324, 694.5)
+shape = SubResource("RectangleShape2D_dg77c")
+
+[node name="BotRail2" type="CollisionShape2D" parent="Table" unique_id=405527029]
+position = Vector2(943, 694.5)
+shape = SubResource("RectangleShape2D_ycdy4")
+
+[node name="Balls" type="Node2D" parent="Table" unique_id=757711907]
+
+[node name="CueBall" parent="Table/Balls" unique_id=133999905 instance=ExtResource("2_0xm2m")]
+position = Vector2(317.5, 317.5)
+
+[node name="1Ball" parent="Table/Balls" unique_id=2018312455 instance=ExtResource("2_0xm2m")]
+position = Vector2(628, 30.5)
+type = 2
+
+[node name="Sprite2D" parent="Table/Balls/1Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(174, 31, 126, 126)
+
+[node name="2Ball" parent="Table/Balls" unique_id=1123461231 instance=ExtResource("2_0xm2m")]
+position = Vector2(357, 193.5)
+type = 2
+
+[node name="Sprite2D" parent="Table/Balls/2Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(316, 31, 126, 126)
+
+[node name="3Ball" parent="Table/Balls" unique_id=1807379924 instance=ExtResource("2_0xm2m")]
+position = Vector2(561, 162.5)
+type = 2
+
+[node name="Sprite2D" parent="Table/Balls/3Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(459, 31, 126, 126)
+
+[node name="4Ball" parent="Table/Balls" unique_id=816042595 instance=ExtResource("2_0xm2m")]
+position = Vector2(570, 323.5)
+type = 2
+
+[node name="Sprite2D" parent="Table/Balls/4Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(31, 174, 126, 126)
+
+[node name="5Ball" parent="Table/Balls" unique_id=1883993528 instance=ExtResource("2_0xm2m")]
+position = Vector2(433, 449.5)
+type = 2
+
+[node name="Sprite2D" parent="Table/Balls/5Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(174, 174, 126, 126)
+
+[node name="6Ball" parent="Table/Balls" unique_id=972956152 instance=ExtResource("2_0xm2m")]
+position = Vector2(256, 474.5)
+type = 2
+
+[node name="Sprite2D" parent="Table/Balls/6Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(316, 174, 126, 126)
+
+[node name="7Ball" parent="Table/Balls" unique_id=203497396 instance=ExtResource("2_0xm2m")]
+position = Vector2(163, 355.5)
+type = 2
+
+[node name="Sprite2D" parent="Table/Balls/7Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(459, 174, 126, 126)
+
+[node name="8Ball" parent="Table/Balls" unique_id=648054392 instance=ExtResource("2_0xm2m")]
+position = Vector2(589, 457.5)
+type = 1
+
+[node name="Sprite2D" parent="Table/Balls/8Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(31, 316, 126, 126)
+
+[node name="9Ball" parent="Table/Balls" unique_id=1275733224 instance=ExtResource("2_0xm2m")]
+position = Vector2(200, 156.5)
+type = 3
+
+[node name="Sprite2D" parent="Table/Balls/9Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(174, 316, 126, 126)
+
+[node name="10Ball" parent="Table/Balls" unique_id=154150084 instance=ExtResource("2_0xm2m")]
+position = Vector2(381, 107.5)
+type = 3
+
+[node name="Sprite2D" parent="Table/Balls/10Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(316, 316, 126, 126)
+
+[node name="11Ball" parent="Table/Balls" unique_id=1092962526 instance=ExtResource("2_0xm2m")]
+position = Vector2(724, 110.5)
+type = 3
+
+[node name="Sprite2D" parent="Table/Balls/11Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(459, 316, 126, 126)
+
+[node name="12Ball" parent="Table/Balls" unique_id=90731962 instance=ExtResource("2_0xm2m")]
+position = Vector2(689, 518.5)
+type = 3
+
+[node name="Sprite2D" parent="Table/Balls/12Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(31, 459, 126, 126)
+
+[node name="13Ball" parent="Table/Balls" unique_id=670014616 instance=ExtResource("2_0xm2m")]
+position = Vector2(689, 219.5)
+type = 3
+
+[node name="Sprite2D" parent="Table/Balls/13Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(174, 459, 126, 126)
+
+[node name="14Ball" parent="Table/Balls" unique_id=1921518539 instance=ExtResource("2_0xm2m")]
+position = Vector2(666, 365.5)
+type = 3
+
+[node name="Sprite2D" parent="Table/Balls/14Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(316, 459, 126, 126)
+
+[node name="15Ball" parent="Table/Balls" unique_id=987616003 instance=ExtResource("2_0xm2m")]
+position = Vector2(789, 176.5)
+type = 3
+
+[node name="Sprite2D" parent="Table/Balls/15Ball" index="0" unique_id=1293999243]
+region_rect = Rect2(459, 459, 126, 126)
+
+[node name="Pockets" type="Node2D" parent="Table" unique_id=564734087]
+
+[node name="TopLeftPocket" type="Area2D" parent="Table/Pockets" unique_id=735894739]
+script = ExtResource("3_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Pockets/TopLeftPocket" unique_id=1050173814]
+position = Vector2(-36.999985, -38.5)
+rotation = 0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_kek77")
+
+[node name="TopRightPocket" type="Area2D" parent="Table/Pockets" unique_id=2001958919]
+position = Vector2(1270, 0)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+script = ExtResource("3_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Pockets/TopRightPocket" unique_id=1169652802]
+position = Vector2(-33.999992, -38.500004)
+rotation = 0.7853982
+shape = SubResource("RectangleShape2D_w48qg")
+
+[node name="BotLeftPocket" type="Area2D" parent="Table/Pockets" unique_id=1583659143]
+position = Vector2(0, 635)
+scale = Vector2(1, -1)
+script = ExtResource("3_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Pockets/BotLeftPocket" unique_id=456773533]
+position = Vector2(-38, -36.5)
+rotation = 0.7853982
+shape = SubResource("RectangleShape2D_vivmo")
+
+[node name="BotRightPocket" type="Area2D" parent="Table/Pockets" unique_id=1227592345]
+position = Vector2(1270, 635)
+rotation = 3.1415927
+script = ExtResource("3_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Pockets/BotRightPocket" unique_id=1933676961]
+position = Vector2(-39, -36.499992)
+rotation = 0.7853982
+shape = SubResource("RectangleShape2D_2cqfq")
+
+[node name="TopCenterPocket" type="Area2D" parent="Table/Pockets" unique_id=95537109]
+position = Vector2(635, 0)
+script = ExtResource("3_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Pockets/TopCenterPocket" unique_id=1012031869]
+position = Vector2(-1, -84.5)
+shape = SubResource("RectangleShape2D_yaehf")
+
+[node name="BotCenterPocket" type="Area2D" parent="Table/Pockets" unique_id=2119615293]
+position = Vector2(635, 635)
+scale = Vector2(1, -1)
+script = ExtResource("3_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Pockets/BotCenterPocket" unique_id=132462407]
+position = Vector2(-2, -80.5)
+shape = SubResource("RectangleShape2D_074og")
+
+[node name="Markers" type="Node2D" parent="Table" unique_id=1715454311]
+
+[node name="CueBallMarker" type="Marker2D" parent="Table/Markers" unique_id=124864381]
+position = Vector2(317, 317)
+
+[node name="EightBallMarker" type="Marker2D" parent="Table/Markers" unique_id=917993093]
+position = Vector2(1064, 317)
+
+[node name="RackedBallMarker" type="Marker2D" parent="Table/Markers" unique_id=20508484]
+position = Vector2(954, 317)
+
+[node name="RackedBallMarker2" type="Marker2D" parent="Table/Markers" unique_id=598610094]
+position = Vector2(1009, 348.5)
+
+[node name="RackedBallMarker3" type="Marker2D" parent="Table/Markers" unique_id=1373757105]
+position = Vector2(1009, 285.5)
+
+[node name="RackedBallMarker4" type="Marker2D" parent="Table/Markers" unique_id=104362593]
+position = Vector2(1064, 254)
+
+[node name="RackedBallMarker5" type="Marker2D" parent="Table/Markers" unique_id=1221953226]
+position = Vector2(1064, 377.5)
+
+[node name="RackedBallMarker6" type="Marker2D" parent="Table/Markers" unique_id=16936693]
+position = Vector2(1119, 224.5)
+
+[node name="RackedBallMarker7" type="Marker2D" parent="Table/Markers" unique_id=899882568]
+position = Vector2(1119, 285.5)
+
+[node name="RackedBallMarker8" type="Marker2D" parent="Table/Markers" unique_id=1439568778]
+position = Vector2(1119, 348.5)
+
+[node name="RackedBallMarker9" type="Marker2D" parent="Table/Markers" unique_id=302717035]
+position = Vector2(1119, 409.5)
+
+[node name="RackedBallMarker10" type="Marker2D" parent="Table/Markers" unique_id=1796617140]
+position = Vector2(1174, 254)
+
+[node name="RackedBallMarker11" type="Marker2D" parent="Table/Markers" unique_id=1796807724]
+position = Vector2(1174, 317)
+
+[node name="RackedBallMarker12" type="Marker2D" parent="Table/Markers" unique_id=1911071704]
+position = Vector2(1174, 377.5)
+
+[node name="EdgeBallMarker" type="Marker2D" parent="Table/Markers" unique_id=1200087337]
+position = Vector2(1174, 191)
+
+[node name="EdgeBallMarker2" type="Marker2D" parent="Table/Markers" unique_id=36733633]
+position = Vector2(1174, 443)
+
+[node name="Cue" type="Node2D" parent="." unique_id=2052763659 node_paths=PackedStringArray("cue_ball")]
+script = ExtResource("3_h2yge")
+cue_ball = NodePath("../Table/Balls/CueBall")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1973154796]
+
+[node name="PlayerInfo" type="Label" parent="CanvasLayer" unique_id=134565672]
+offset_left = 157.0
+offset_top = 214.0
+offset_right = 877.0
+offset_bottom = 383.0
+text = "Player: 
+Type: "
+label_settings = SubResource("LabelSettings_xrivr")
+
+[editable path="Table/Balls/CueBall"]
+[editable path="Table/Balls/1Ball"]
+[editable path="Table/Balls/2Ball"]
+[editable path="Table/Balls/3Ball"]
+[editable path="Table/Balls/4Ball"]
+[editable path="Table/Balls/5Ball"]
+[editable path="Table/Balls/6Ball"]
+[editable path="Table/Balls/7Ball"]
+[editable path="Table/Balls/8Ball"]
+[editable path="Table/Balls/9Ball"]
+[editable path="Table/Balls/10Ball"]
+[editable path="Table/Balls/11Ball"]
+[editable path="Table/Balls/12Ball"]
+[editable path="Table/Balls/13Ball"]
+[editable path="Table/Balls/14Ball"]
+[editable path="Table/Balls/15Ball"]
